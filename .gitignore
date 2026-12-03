@@ -21,3 +21,25 @@ lulusan_ntt_*.csv
 rekap_lulusan_ntt.csv
 rekap_kabupaten_ntt.csv
 map_sid_*.json
+
+# Cache / state
+.commandcode/
+opencode.json
+__pycache__/
+*.obf.js
+sid-ntt.json
+
+# Workbook kerja
+excel/*.xlsx
+
+# Backup
+*.bak
+
+# Workbook data besar / hasil olahan (regenerate dari skrip)
+ptk_aktif_*.xlsx
+PW.xlsx
+PW - Hasil Verifikasi.xlsx
+Verifikasi PW*.xlsx
+email.xlsx
+Guru Agama NTT.xlsx
+Data Sekolah.csv

@@ -61,6 +61,7 @@
       '    <button id="dp-start" style="flex:1;padding:6px 8px;border:0;border-radius:6px;background:#1f6fb2;color:#fff;cursor:pointer;font-weight:600">Mulai</button>',
       '    <button id="dp-stop" style="padding:6px 8px;border:0;border-radius:6px;background:#37475a;color:#cfe0ee;cursor:pointer">Stop</button>',
       '    <button id="dp-probe" title="uji batas WAF" style="padding:6px 8px;border:0;border-radius:6px;background:#243240;color:#9fb3c8;cursor:pointer">?</button>',
+      '    <button id="dp-uji" title="uji endpoint daftar PD (tanpa DevTools)" style="padding:6px 8px;border:0;border-radius:6px;background:#243240;color:#9fb3c8;cursor:pointer">Uji</button>',
       '    <button id="dp-dump" title="unduh rekap sekarang" style="padding:6px 8px;border:0;border-radius:6px;background:#243240;color:#9fb3c8;cursor:pointer">⤓</button>',
       '  </div>',
       '  <div style="display:flex;align-items:center;gap:8px;color:#9fb3c8">',
@@ -73,6 +74,7 @@
       '    </label>',
       '  </div>',
       '  <div id="dp-note" style="display:none;margin-top:7px;padding:5px 7px;border-radius:5px;background:#3a2f13;color:#e6c07b;font-size:11px"></div>',
+      '  <pre id="dp-out" style="display:none;margin:7px 0 0;padding:6px 7px;border-radius:5px;background:#0c1218;color:#b8c7d6;font:10.5px/1.4 Consolas,monospace;max-height:170px;overflow:auto;white-space:pre-wrap;user-select:text"></pre>',
       '</div>'
     ].join('');
 
@@ -169,6 +171,25 @@
 
     $('dp-delay').value = CFG.DELAY;
     $('dp-delay').onchange = e => window.__dapo.delay(Number(e.target.value));
+
+    const out = $('dp-out');
+    const outShow = lines => {
+      if (!lines || !lines.length) { out.style.display = 'none'; return; }
+      out.style.display = 'block';
+      out.textContent = lines.join('\n');
+    };
+
+    $('dp-uji').onclick = async () => {
+      if (running) { noteShow('hentikan dulu proses yang berjalan'); return; }
+      noteShow('menguji varian endpoint daftar PD (±6 request)…');
+      try {
+        const lines = await window.__dapo.probePD();
+        outShow(lines);
+        noteShow('uji selesai — salin isi kotak hitam di atas');
+      } catch (e) {
+        noteShow('uji gagal: ' + e.message);
+      }
+    };
 
     $('dp-mode').value = CFG.MODE_DATA;
     $('dp-mode').onchange = e => {

@@ -89,7 +89,7 @@ def main():
     new = new.replace(marker, frag.rstrip() + "\n\n" + marker, 1)
 
     # sanity check
-    wajib = ["mountUI", "const mountUI", "@match", "NPSN_RAW", "WILAYAH_RAW", "sekolahpd"]
+    wajib = ["mountUI", "const mountUI", "@match", "SEKOLAH_RAW", "sidBawaan", "sekolahpd"]
     kurang = [w for w in wajib if w not in new]
     if kurang:
         sys.exit("hasil tidak lengkap, hilang: " + ", ".join(kurang))
